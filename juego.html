@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberQFlux - Juego de Preguntas y Retos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --neon-cyan: #0ff;
+            --neon-pink: #f0f;
+            --neon-green: #0f0;
+            --neon-purple: #9461fb;
+            --dark-bg: #0a0a12;
+            --darker-bg: #050508;
+            --card-bg: rgba(20, 20, 35, 0.8);
+            --header-bg: rgba(15, 15, 25, 0.95);
+            
+            --player-1: #ff0033;
+            --player-2: #3498db;
+            --player-3: #2ecc71;
+            --player-4: #f39c12;
+            
+            --glow-cyan: 0 0 10px rgba(0, 255, 255, 0.7), 0 0 20px rgba(0, 255, 255, 0.5);
+            --glow-pink: 0 0 10px rgba(255, 0, 255, 0.7), 0 0 20px rgba(255, 0, 255, 0.5);
+            --glow-green: 0 0 10px rgba(0, 255, 0, 0.7), 0 0 20px rgba(0, 255, 0, 0.5);
+            --glow-purple: 0 0 10px rgba(148, 97, 251, 0.7), 0 0 20px rgba(148, 97, 251, 0.5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Orbitron', 'Share Tech Mono', monospace;
+            background: var(--dark-bg);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 70%, rgba(255, 0, 255, 0.1) 0%, transparent 20%),
+                linear-gradient(to bottom, var(--darker-bg), var(--dark-bg));
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Efecto de escaneo cyberpunk */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent 50%, rgba(0, 255, 0, 0.03) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0.3;
+        }
+        
+        /* Grid de circuitos */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 99;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 25px;
+            background: var(--header-bg);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            border: 1px solid var(--neon-cyan);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green), var(--neon-pink), var(--neon-purple));
+        }
+        
+        .header-content {
+            flex: 1;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green), var(--neon-pink), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 255, 255, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        .exit-button {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.3), rgba(150, 0, 0, 0.3));
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            border: 1px solid #ff0033;
+            text-shadow: 0 0 5px rgba(255, 0, 0, 0.8);
+        }
+        
+        .exit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+        
+        .setup-container {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--neon-cyan);
+            margin-bottom: 20px;
+        }
+        
+        .setup-section {
+            margin-bottom: 25px;
+        }
+        
+        .setup-section h3 {
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-cyan);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .player-count-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .player-count-option {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid var(--neon-purple);
+            background: rgba(0, 0, 0, 0.3);
+            color: #ccc;
+        }
+        
+        .player-count-option:hover {
+            transform: scale(1.1);
+            background: rgba(148, 97, 251, 0.2);
+        }
+        
+        .player-count-option.selected {
+            background: rgba(148, 97, 251, 0.4);
+            border-color: var(--neon-cyan);
+            color: white;
+            box-shadow: var(--glow-purple);
+        }
+        
+        .player-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .player-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .player-input {
+            margin-bottom: 15px;
+        }
+        
+        .player-input label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ccc;
+            text-align: left;
+        }
+        
+        .player-input input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px solid var(--neon-purple);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .player-input input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+        
+        .game-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 900px) {
+            .game-area {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .players-container {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.1);
+            border: 1px solid var(--neon-pink);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .section-title i {
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-cyan);
+        }
+        
+        .section-title h2 {
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-cyan);
+        }
+        
+        .player {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            border-left: 4px solid;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .player.active {
+            transform: scale(1.08);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 30px currentColor;
+            z-index: 10;
+            animation: pulse-active 2s infinite;
+            border-left: 4px solid var(--neon-cyan);
+        }
+        
+        .player.active::before {
+            content: 'TURNO ACTUAL';
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: var(--neon-cyan);
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 4px;
+            animation: blink 1.5s infinite;
+        }
+        
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .player-name {
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .player.active .player-name {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+        
+        .player-xp {
+            font-size: 0.9rem;
+            color: var(--neon-pink);
+            text-shadow: var(--glow-pink);
+        }
+        
+        .player-progress {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            border-radius: 4px;
+            transition: width 0.5s;
+            box-shadow: var(--glow-cyan);
+        }
+        
+        .player-1 { border-color: var(--player-1); }
+        .player-2 { border-color: var(--player-2); }
+        .player-3 { border-color: var(--player-3); }
+        .player-4 { border-color: var(--player-4); }
+        
+        .player.active.player-1 { box-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 30px var(--player-1); }
+        .player.active.player-2 { box-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 30px var(--player-2); }
+        .player.active.player-3 { box-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 30px var(--player-3); }
+        .player.active.player-4 { box-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 30px var(--player-4); }
+        
+        .game-container {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--neon-cyan);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .current-player-display {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid var(--neon-green);
+            box-shadow: var(--glow-green);
+            animation: pulse-active 2s infinite;
+        }
+        
+        .current-player-name {
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            text-shadow: var(--glow-green);
+            margin-bottom: 5px;
+        }
+        
+        .current-player-turn {
+            font-size: 1rem;
+            color: #ccc;
+        }
+        
+        .challenge-container {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--neon-purple);
+            box-shadow: var(--glow-purple);
+            flex: 1;
+        }
+        
+        .challenge-title {
+            color: var(--neon-purple);
+            text-shadow: var(--glow-purple);
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+        
+        .challenge-content {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .question-container {
+            margin: 20px 0;
+        }
+        
+        .answer-option {
+            display: block;
+            margin: 12px 0;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            position: relative;
+        }
+        
+        .answer-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+            border-left: 3px solid var(--neon-cyan);
+        }
+        
+        .answer-option input {
+            margin-right: 10px;
+        }
+        
+        .terminal {
+            background: #0a0e12;
+            color: var(--neon-green);
+            font-family: 'Courier New', monospace;
+            padding: 15px;
+            border-radius: 4px;
+            height: 150px;
+            overflow-y: auto;
+            margin: 15px 0;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--neon-green);
+            text-shadow: var(--glow-green);
+        }
+        
+        .terminal-output {
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+        
+        .terminal-input {
+            display: flex;
+            margin-top: 15px;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid var(--neon-green);
+        }
+        
+        .terminal-prompt {
+            color: var(--neon-green);
+            margin-right: 10px;
+            font-weight: bold;
+            text-shadow: var(--glow-green);
+        }
+        
+        .terminal-input input {
+            background: transparent;
+            border: none;
+            color: var(--neon-green);
+            font-family: 'Courier New', monospace;
+            width: 100%;
+            outline: none;
+            font-size: 1rem;
+            text-shadow: var(--glow-green);
+        }
+        
+        .game-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.3), rgba(255, 0, 255, 0.3));
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--neon-cyan);
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+            flex: 1;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, rgba(99, 110, 114, 0.3), rgba(178, 190, 195, 0.3));
+            border: 1px solid #636e72;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, rgba(0, 255, 0, 0.3), rgba(0, 150, 0, 0.3));
+            border: 1px solid var(--neon-green);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.3), rgba(150, 0, 0, 0.3));
+            border: 1px solid #ff0033;
+        }
+        
+        /* Botón secreto de respuestas */
+        .secret-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 100;
+            border: 1px solid var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+            color: var(--neon-cyan);
+        }
+        
+        .secret-button:hover {
+            transform: scale(1.1);
+            background: rgba(0, 255, 255, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background: var(--header-bg);
+            border-radius: 5px;
+            border-top: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+        }
+        
+        .footer-info {
+            color: #ccc;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .footer-creator {
+            color: var(--neon-pink);
+            text-shadow: var(--glow-pink);
+            font-weight: bold;
+        }
+        
+        .footer-rights {
+            margin-top: 5px;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        /* Modal de respuestas */
+        .answers-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(5, 5, 10, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .answers-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+            border: 1px solid var(--neon-pink);
+            position: relative;
+        }
+        
+        .answers-content h2 {
+            color: var(--neon-pink);
+            text-shadow: var(--glow-pink);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .password-input {
+            margin: 15px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .password-input input {
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px solid var(--neon-purple);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .password-input input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+        
+        .answers-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            color: #ccc;
+            display: none;
+        }
+        
+        .answers-table th, .answers-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 0, 255, 0.3);
+        }
+        
+        .answers-table th {
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--neon-pink);
+            text-shadow: var(--glow-pink);
+        }
+        
+        .answers-table tr:hover {
+            background: rgba(255, 0, 255, 0.1);
+        }
+        
+        .close-answers {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--neon-pink);
+            transition: color 0.3s;
+            text-shadow: var(--glow-pink);
+        }
+        
+        .close-answers:hover {
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-cyan);
+        }
+        
+        /* Panel de ayuda */
+        .help-panel {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid var(--neon-purple);
+            box-shadow: var(--glow-purple);
+        }
+        
+        .help-title {
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-cyan);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .help-content {
+            color: #ccc;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+        
+        .help-commands {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: var(--neon-green);
+            text-shadow: var(--glow-green);
+        }
+        
+        .help-commands div {
+            margin: 5px 0;
+        }
+        
+        /* Animaciones */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes pulse-active {
+            0% { 
+                transform: scale(1.08);
+                box-shadow: 0 0 15px rgba(255, 255, 255, 0.3), 0 0 25px currentColor;
+            }
+            50% { 
+                transform: scale(1.1);
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 0 35px currentColor;
+            }
+            100% { 
+                transform: scale(1.08);
+                box-shadow: 0 0 15px rgba(255, 255, 255, 0.3), 0 0 25px currentColor;
+            }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+        
+        /* Scrollbar personalizado */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-cyan);
+            border-radius: 4px;
+            box-shadow: var(--glow-cyan);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-pink);
+            box-shadow: var(--glow-pink);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Botón secreto para respuestas -->
+    <div class="secret-button" onclick="showAnswersModal()">
+        <i class="fas fa-key"></i>
+    </div>
+    
+    <!-- Modal de respuestas -->
+    <div class="answers-modal" id="answersModal">
+        <div class="answers-content">
+            <span class="close-answers" onclick="hideAnswers()">&times;</span>
+            <h2><i class="fas fa-key"></i> Acceso a Respuestas</h2>
+            
+            <div class="password-input">
+                <p>Ingresa la contraseña para ver las respuestas:</p>
+                <input type="password" id="passwordInput" placeholder="Contraseña">
+                <button onclick="checkPassword()">Acceder</button>
+            </div>
+            
+            <table class="answers-table" id="answersTable">
+                <thead>
+                    <tr>
+                        <th>Pregunta/Desafío</th>
+                        <th>Respuesta Correcta</th>
+                    </tr>
+                </thead>
+                <tbody id="answersTableBody">
+                    <!-- Las respuestas se llenarán con JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-shield-alt"></i> CyberFlux</h1>
+                <p class="subtitle">Juego de Preguntas y Retos de Ciberseguridad</p>
+            </div>
+            <button class="exit-button" onclick="exitGame()">
+                <i class="fas fa-door-open"></i> Salir
+            </button>
+        </header>
+        
+        <!-- Sección de configuración -->
+        <div class="setup-container" id="setupContainer">
+            <div class="setup-section">
+                <h3><i class="fas fa-info-circle"></i> Reglas del Juego</h3>
+                <div class="challenge-content">
+                    <p><strong>CyberFlux</strong> es un juego de preguntas y retos de ciberseguridad donde pondrás a prueba tus conocimientos.</p>
+                    <ul>
+                        <li>Cada jugador responderá preguntas o completará retos por turnos</li>
+                        <li>Las preguntas valen <strong>50 XP</strong> y los retos <strong>100 XP</strong></li>
+                        <li>Si respondes correctamente, ganas los puntos y continúas con el siguiente desafío</li>
+                        <li>Si fallas, el turno pasa al siguiente jugador</li>
+                        <li>¡El primer jugador en alcanzar 1000 XP gana!</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="setup-section">
+                <h3><i class="fas fa-users"></i> Selecciona el número de jugadores</h3>
+                <div class="player-count-options">
+                    <div class="player-count-option selected" onclick="selectPlayerCount(2)">2</div>
+                    <div class="player-count-option" onclick="selectPlayerCount(3)">3</div>
+                    <div class="player-count-option" onclick="selectPlayerCount(4)">4</div>
+                </div>
+            </div>
+            
+            <div class="setup-section">
+                <h3><i class="fas fa-user-plus"></i> Nombres de los Jugadores</h3>
+                <div class="player-inputs">
+                    <div class="player-input">
+                        <label for="player1">Jugador 1:</label>
+                        <input type="text" id="player1" placeholder="Nombre del jugador 1" value="Hacker Ético">
+                    </div>
+                    <div class="player-input">
+                        <label for="player2">Jugador 2:</label>
+                        <input type="text" id="player2" placeholder="Nombre del jugador 2" value="Analista de Seguridad">
+                    </div>
+                    <div class="player-input" id="player3Input" style="display: none;">
+                        <label for="player3">Jugador 3:</label>
+                        <input type="text" id="player3" placeholder="Nombre del jugador 3" value="Especialista Red Team">
+                    </div>
+                    <div class="player-input" id="player4Input" style="display: none;">
+                        <label for="player4">Jugador 4:</label>
+                        <input type="text" id="player4" placeholder="Nombre del jugador 4" value="Consultor Ciberseguridad">
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="startGame()">
+                <i class="fas fa-play"></i> Comenzar Juego
+            </button>
+        </div>
+        
+        <!-- Sección de juego (inicialmente oculta) -->
+        <div id="gameSection" style="display: none;">
+            <div class="game-area">
+                <div class="game-container">
+                    <div class="current-player-display">
+                        <div class="current-player-name" id="currentPlayerName">Esperando jugadores...</div>
+                        <div class="current-player-turn" id="currentPlayerTurn">Presiona "Comenzar Juego" para iniciar</div>
+                    </div>
+                    
+                    <div class="challenge-container">
+                        <div class="challenge-title" id="challengeTitle">Bienvenido a CyberFlux</div>
+                        <div class="challenge-content" id="challengeContent">
+                            <p>Este es un juego de preguntas y retos de ciberseguridad. Cada jugador responderá preguntas o completará retos para ganar puntos.</p>
+                            <p>¡Presiona "Comenzar Juego" para empezar!</p>
+                        </div>
+                        
+                        <div class="help-panel" id="helpPanel" style="display: none;">
+                            <!-- La ayuda se insertará aquí dinámicamente -->
+                        </div>
+                        
+                        <div class="question-container" id="questionContainer" style="display: none;">
+                            <!-- Las preguntas se insertarán aquí dinámicamente -->
+                        </div>
+                        
+                        <div class="terminal" id="terminalContainer" style="display: none;">
+                            <div class="terminal-output" id="terminalOutput">> Esperando comando...</div>
+                        </div>
+                        
+                        <div class="terminal-input" id="terminalInput" style="display: none;">
+                            <span class="terminal-prompt">></span>
+                            <input type="text" id="terminalCommand" placeholder="Escribe tu comando aquí...">
+                        </div>
+                    </div>
+                    
+                    <div class="game-controls">
+                        <button id="submitAnswer" style="display: none;" onclick="checkAnswer()">
+                            <i class="fas fa-paper-plane"></i> Enviar Respuesta
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="players-container">
+                    <div class="section-title">
+                        <i class="fas fa-users"></i>
+                        <h2>Jugadores</h2>
+                    </div>
+                    
+                    <div id="playersList">
+                        <!-- Información de jugadores se generará con JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-info">
+            <p>Juego Educativo de Pentesting &copy; 2025</p>
+            <p class="footer-rights">Todos los derechos reservados</p>
+            <p class="footer-creator">Desarrollado por Daniel Pasquel</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Datos del juego
+        let players = [];
+        let currentPlayerIndex = 0;
+        let currentChallenge = null;
+        let gameStarted = false;
+        let playerCount = 2;
+        let usedChallenges = [];
+        const PASSWORD = "cyber2024"; // Contraseña para ver respuestas
+        
+        // Base de conocimiento con preguntas y retos (ampliada)
+        const challenges = [
+            {
+                type: "question",
+                question: "¿Qué documento es absolutamente esencial antes de comenzar cualquier prueba de penetración?",
+                options: [
+                    { id: "a", text: "Un análisis de vulnerabilidades preliminar" },
+                    { id: "b", text: "Una autorización por escrito del propietario del sistema" },
+                    { id: "c", text: "Un informe de impacto al negocio" }
+                ],
+                answer: "b",
+                explanation: "La autorización por escrito es el elemento más crítico antes de comenzar un pentest. Realizar pruebas sin autorización es ilegal, independientemente de las intenciones.",
+                points: 50,
+                help: "Las pruebas de penetración sin autorización pueden considerarse delito informático. Siempre se debe contar con un documento firmado que especifique el alcance y los límites de la prueba."
+            },
+            {
+                type: "question",
+                question: "¿Cuál de estos tipos de escaneo es más sigiloso pero puede ser detectado por sistemas IDS/IPS avanzados?",
+                options: [
+                    { id: "a", text: "Escaneo TCP Connect" },
+                    { id: "b", text: "Escaneo SYN (Stealth)" },
+                    { id: "c", text: "Escaneo FIN" }
+                ],
+                answer: "c",
+                explanation: "El escaneo FIN envía paquetes con el flag FIN activado, lo que puede evadir algunos sistemas de detección pero no todos los IDS/IPS modernos.",
+                points: 50,
+                help: "Los escaneos FIN, XMAS y NULL son más sigilosos que los escaneos SYN o Connect, pero los sistemas de detección modernos pueden identificarlos mediante el análisis de patrones de tráfico inusuales."
+            },
+            {
+                type: "question",
+                question: "¿Cuál es la principal diferencia entre un test de vulnerabilidad y un pentest?",
+                options: [
+                    { id: "a", text: "El pentest incluye explotación de vulnerabilidades" },
+                    { id: "b", text: "El test de vulnerabilidad es más rápido" },
+                    { id: "c", text: "No hay diferencia, son lo mismo" }
+                ],
+                answer: "a",
+                explanation: "Un test de vulnerabilidad identifica vulnerabilidades, mientras que un pentest intenta explotarlas para determinar su impacto real.",
+                points: 50,
+                help: "Un test de vulnerabilidad se enfoca en identificar y catalogar vulnerabilidades, mientras que un pentest intenta explotarlas para evaluar el riesgo real y el impacto potencial en el negocio."
+            },
+            {
+                type: "question",
+                question: "¿Qué tipo de cifrado utiliza un par de claves (pública y privada)?",
+                options: [
+                    { id: "a", text: "Cifrado simétrico" },
+                    { id: "b", text: "Cifrado asimétrico" },
+                    { id: "c", text: "Cifrado de hash" }
+                ],
+                answer: "b",
+                explanation: "El cifrado asimétrico utiliza un par de claves: una pública para cifrar y una privada para descifrar, proporcionando mayor seguridad en comunicaciones.",
+                points: 50,
+                help: "El cifrado asimétrico (o de clave pública) utiliza dos claves matemáticamente relacionadas. Lo que se cifra con una clave solo puede descifrarse con la otra, permitiendo comunicaciones seguras sin necesidad de compartir una clave secreta."
+            },
+            {
+                type: "challenge",
+                title: "Desafío de Escaneo de Red",
+                description: "Escribe el comando de Nmap para realizar un escaneo de descubrimiento de hosts (ping sweep) en la red 192.168.1.0/24",
+                command: "nmap -sn 192.168.1.0/24",
+                explanation: "El comando nmap -sn realiza un escaneo de descubrimiento de hosts sin escanear puertos, ideal para identificar sistemas activos en una red.",
+                points: 100,
+                help: "Comandos útiles de Nmap:<br>" +
+                      "<div class='help-commands'>" +
+                      "<div><strong>nmap -sn [red]</strong> - Descubrimiento de hosts (ping sweep)</div>" +
+                      "<div><strong>nmap -sS [objetivo]</strong> - Escaneo SYN stealth</div>" +
+                      "<div><strong>nmap -sV [objetivo]</strong> - Detección de versiones de servicio</div>" +
+                      "<div><strong>nmap -O [objetivo]</strong> - Detección de sistema operativo</div>" +
+                      "<div><strong>nmap -p [puertos] [objetivo]</strong> - Escanear puertos específicos</div>" +
+                      "</div>"
+            },
+            {
+                type: "challenge",
+                title: "Desafío de OSINT",
+                description: "Escribe el comando para consultar información WHOIS del dominio 'example.com'",
+                command: "whois example.com",
+                explanation: "El comando whois es fundamental en OSINT para obtener información de registro de dominios, incluyendo datos de contacto y fechas de registro.",
+                points: 100,
+                help: "Comandos útiles para OSINT:<br>" +
+                      "<div class='help-commands'>" +
+                      "<div><strong>whois [dominio]</strong> - Información de registro de dominio</div>" +
+                      "<div><strong>nslookup [dominio]</strong> - Consulta de DNS</div>" +
+                      "<div><strong>dig [dominio]</strong> - Consulta DNS avanzada</div>" +
+                      "<div><strong>theHarvester -d [dominio] -l [límite] -b [fuente]</strong> - Herramienta de recolección de información</div>" +
+                      "</div>"
+            },
+            {
+                type: "challenge",
+                title: "Desafío de Fuerza Bruta",
+                description: "Escribe el comando de Hydra para realizar un ataque de diccionario contra el servicio SSH en el host 192.168.1.10 con el usuario 'admin' y lista de contraseñas 'passwords.txt'",
+                command: "hydra -l admin -P passwords.txt ssh://192.168.1.10",
+                explanation: "Hydra es una herramienta popular para realizar ataques de fuerza bruta contra diversos servicios y protocolos.",
+                points: 100,
+                help: "Sintaxis de Hydra:<br>" +
+                      "<div class='help-commands'>" +
+                      "<div><strong>hydra -l [usuario] -P [archivo_contraseñas] [servicio]://[objetivo]</strong> - Ataque con usuario y lista de contraseñas</div>" +
+                      "<div><strong>hydra -L [usuarios.txt] -p [contraseña] [servicio]://[objetivo]</strong> - Ataque con lista de usuarios y una contraseña</div>" +
+                      "<div><strong>hydra -l [usuario] -P [contraseñas.txt] [servicio]://[objetivo] -s [puerto]</strong> - Especificar puerto personalizado</div>" +
+                      "<div>Servicios comunes: ssh, ftp, http-form, smb, rdp</div>" +
+                      "</div>"
+            },
+            {
+                type: "question",
+                question: "¿Qué técnica de ingeniería social implica hacerse pasar por alguien con autoridad?",
+                options: [
+                    { id: "a", text: "Phishing" },
+                    { id: "b", text: "Pretexting" },
+                    { id: "c", text: "Baiting" }
+                ],
+                answer: "b",
+                explanation: "El pretexting implica crear un escenario fabricado (pretexto) donde el atacante se hace pasar por alguien con autoridad para obtener información.",
+                points: 50,
+                help: "El pretexting es una forma de ingeniería social donde el atacante inventa un escenario para engagement a la víctima, a menudo haciéndose pasar por personal de IT, autoridades o colegas para ganar confianza y obtener información sensible."
+            },
+            {
+                type: "question",
+                question: "¿Qué vulnerabilidad web permite ejecutar scripts maliciosos en el navegador de la víctima?",
+                options: [
+                    { id: "a", text: "SQL Injection" },
+                    { id: "b", text: "Cross-Site Scripting (XSS)" },
+                    { id: "c", text: "Cross-Site Request Forgery (CSRF)" }
+                ],
+                answer: "b",
+                explanation: "XSS permite inyectar scripts maliciosos que se ejecutan en el navegador de la víctima, pudiendo robar cookies o secuestrar sesiones.",
+                points: 50,
+                help: "XSS (Cross-Site Scripting) ocurre cuando una aplicación web incluye datos no confiables en una página web sin validación o encoding adecuado. Esto permite a atacantes ejecutar scripts en el contexto del navegador de la víctima."
+            },
+            {
+                type: "question",
+                question: "¿Qué protocolo es vulnerable a ataques de 'man-in-the-middle' si no se implementa correctamente?",
+                options: [
+                    { id: "a", text: "HTTPS" },
+                    { id: "b", text: "SSH" },
+                    { id: "c", text: "DNS" }
+                ],
+                answer: "c",
+                explanation: "DNS es vulnerable a ataques de envenenamiento de cache que pueden redirigir tráfico a servidores maliciosos, actuando como man-in-the-middle.",
+                points: 50,
+                help: "DNS es vulnerable a ataques MITM mediante cache poisoning, donde un atacante inserta registros falsos en la cache de un resolver DNS, redirigiendo tráfico a servidores controlados por el atacante."
+            },
+            {
+                type: "question",
+                question: "¿Qué técnica es más efectiva contra ataques de fuerza bruta?",
+                options: [
+                    { id: "a", text: "Contraseñas complejas" },
+                    { id: "b", text: "Autenticación de dos factores (2FA)" },
+                    { id: "c", text: "Preguntas de seguridad" }
+                ],
+                answer: "b",
+                explanation: "La autenticación de dos factores añade una capa adicional de seguridad que hace inútil el descubrimiento de la contraseña por sí sola.",
+                points: 50,
+                help: "La autenticación de dos factores (2FA) requiere que los usuarios proporcionen dos formas diferentes de verificación, típicamente algo que saben (contraseña) y algo que tienen (token, teléfono) o algo que son (biometría)."
+            },
+            {
+                type: "question",
+                question: "¿Qué protocolo de seguridad Wi-Fi es considerado más seguro actualmente?",
+                options: [
+                    { id: "a", text: "WEP" },
+                    { id: "b", text: "WPA2" },
+                    { id: "c", text: "WPA3" }
+                ],
+                answer: "c",
+                explanation: "WPA3 es el protocolo más seguro actualmente, introduciendo mejoras significativas sobre WPA2 como protección contra ataques de diccionario.",
+                points: 50,
+                help: "WPA3 introduce varias mejoras de seguridad sobre WPA2, including protección contra ataques de diccionario, forward secrecy, y una conexión más segura para dispositivos IoT con fácil configuración (Wi-Fi Easy Connect)."
+            },
+            {
+                type: "question",
+                question: "¿Cuál es el primer paso en la respuesta a incidentes de seguridad?",
+                options: [
+                    { id: "a", text: "Contención" },
+                    { id: "b", text: "Preparación" },
+                    { id: "c", text: "Detección y análisis" }
+                ],
+                answer: "b",
+                explanation: "La preparación es el primer paso crítico, que incluye tener políticas, herramientas y equipos listos antes de que ocurra un incidente.",
+                points: 50,
+                help: "La preparación incluye desarrollar políticas de respuesta a incidentes, formar equipos de respuesta, implementar herramientas de monitoreo y detección, y realizar simulacros regulares."
+            },
+            {
+                type: "challenge",
+                title: "Desafío de Análisis de Tráfico",
+                description: "Escribe el comando de tcpdump para capturar 50 paquetes en la interfaz eth0 y guardarlos en un archivo llamado captura.pcap",
+                command: "tcpdump -i eth0 -c 50 -w captura.pcap",
+                explanation: "El comando tcpdump es una herramienta de línea de comandos para analizar tráfico de red en sistemas Unix/Linux.",
+                points: 100,
+                help: "Comandos útiles de tcpdump:<br>" +
+                      "<div class='help-commands'>" +
+                      "<div><strong>tcpdump -i [interfaz]</strong> - Capturar tráfico en una interfaz específica</div>" +
+                      "<div><strong>tcpdump -c [número]</strong> - Capturar un número específico de paquetes</div>" +
+                      "<div><strong>tcpdump -w [archivo]</strong> - Guardar captura en un archivo</div>" +
+                      "<div><strong>tcpdump -r [archivo]</strong> - Leer captura desde un archivo</div>" +
+                      "<div><strong>tcpdump host [dirección]</strong> - Filtrar por dirección IP</div>" +
+                      "<div><strong>tcpdump port [puerto]</strong> - Filtrar por puerto</div>" +
+                      "</div>"
+            },
+            {
+                type: "challenge",
+                title: "Desafío de Análisis de Malware",
+                description: "Escribe el comando de strings para extraer cadenas de texto de un archivo ejecutable sospechoso llamado malware.bin",
+                command: "strings malware.bin",
+                explanation: "El comando strings extrae cadenas de texto legibles de archivos binarios, útil para análisis inicial de malware.",
+                points: 100,
+                help: "Herramientas útiles para análisis de malware:<br>" +
+                      "<div class='help-commands'>" +
+                      "<div><strong>strings [archivo]</strong> - Extraer cadenas de texto de un binario</div>" +
+                      "<div><strong>file [archivo]</strong> - Identificar el tipo de archivo</div>" +
+                      "<div><strong>objdump -d [archivo]</strong> - Desensamblar un binario</div>" +
+                      "<div><strong>nm [archivo]</strong> - Listar símbolos de un binario</div>" +
+                      "<div><strong>strace [comando]</strong> - Trazar llamadas al sistema</div>" +
+                      "<div><strong>ltrace [comando]</strong> - Trazar llamadas a librerías</div>" +
+                      "</div>"
+            },
+            {
+                type: "question",
+                question: "¿Qué herramienta se utiliza comúnmente para analizar y manipular paquetes de red?",
+                options: [
+                    { id: "a", text: "Wireshark" },
+                    { id: "b", text: "Nmap" },
+                    { id: "c", text: "Metasploit" }
+                ],
+                answer: "a",
+                explanation: "Wireshark es un analizador de protocolos de red que permite capturar y examinar interactivamente el tráfico de red.",
+                points: 50,
+                help: "Wireshark es una herramienta de análisis de protocolos de red de código abierto que permite capturar y examinar interactivamente el tráfico que circula por una red de computadoras."
+            },
+            {
+                type: "question",
+                question: "¿Qué significa la sigla CIA en el contexto de seguridad de la información?",
+                options: [
+                    { id: "a", text: "Central Intelligence Agency" },
+                    { id: "b", text: "Confidentiality, Integrity, Availability" },
+                    { id: "c", text: "Cyber Intelligence Assessment" }
+                ],
+                answer: "b",
+                explanation: "En seguridad de la información, CIA se refiere a Confidencialidad, Integridad y Disponibilidad, los tres pilares fundamentales de la seguridad.",
+                points: 50,
+                help: "La tríada CIA representa los tres principios fundamentales de la seguridad de la información: Confidencialidad (protección de datos contra divulgación no autorizada), Integridad (protección contra modificación no autorizada) y Disponibilidad (asegurar que los sistemas y datos estén accesibles cuando se necesiten)."
+            },
+            {
+                type: "challenge",
+                title: "Desafío de Metasploit",
+                description: "Escribe el comando de Metasploit para buscar módulos relacionados con Apache",
+                command: "search apache",
+                explanation: "El comando search en Metasploit permite buscar módulos, exploits, payloads y otros componentes según palabras clave.",
+                points: 100,
+                help: "Comandos básicos de Metasploit:<br>" +
+                      "<div class='help-commands'>" +
+                      "<div><strong>search [término]</strong> - Buscar módulos por palabra clave</div>" +
+                      "<div><strong>use [ruta/módulo]</strong> - Seleccionar un módulo para usar</div>" +
+                      "<div><strong>show options</strong> - Mostrar opciones del módulo actual</div>" +
+                      "<div><strong>set [opción] [valor]</strong> - Configurar una opción</div>" +
+                      "<div><strong>exploit</strong> - Ejecutar el módulo seleccionado</div>" +
+                      "<div><strong>back</strong> - Salir del módulo actual</div>" +
+                      "</div>"
+            },
+            {
+                type: "challenge",
+                title: "Desafío de John the Ripper",
+                description: "Escribe el comando de John the Ripper para crackear contraseñas en el archivo 'passwords.txt' usando el wordlist 'rockyou.txt'",
+                command: "john --wordlist=rockyou.txt passwords.txt",
+                explanation: "John the Ripper es una herramienta de cracking de contraseñas que puede usar diferentes modos de ataque, incluyendo diccionario.",
+                points: 100,
+                help: "Comandos útiles de John the Ripper:<br>" +
+                      "<div class='help-commands'>" +
+                      "<div><strong>john [archivo]</strong> - Crackear contraseñas (modo por defecto)</div>" +
+                      "<div><strong>john --wordlist=[wordlist] [archivo]</strong> - Modo de ataque con diccionario</div>" +
+                      "<div><strong>john --show [archivo]</strong> - Mostrar contraseñas crackeadas</div>" +
+                      "<div><strong>john --format=[formato] [archivo]</strong> - Especificar formato de hash</div>" +
+                      "<div><strong>john --rules [archivo]</strong> - Habilitar reglas de modificación de wordlist</div>" +
+                      "</div>"
+            }
+        ];
+        
+        // Inicialización del juego
+        function initGame() {
+            // Configurar entrada de terminal
+            const terminalInput = document.getElementById('terminalCommand');
+            if (terminalInput) {
+                terminalInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        checkChallenge();
+                    }
+                });
+            }
+            
+            updatePlayersDisplay();
+            populateAnswersTable();
+        }
+        
+        // Seleccionar número de jugadores
+        function selectPlayerCount(count) {
+            playerCount = count;
+            
+            // Actualizar selección visual
+            document.querySelectorAll('.player-count-option').forEach((option, index) => {
+                if (index === count - 2) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            // Mostrar/ocultar campos de jugadores
+            document.getElementById('player3Input').style.display = count >= 3 ? 'block' : 'none';
+            document.getElementById('player4Input').style.display = count >= 4 ? 'block' : 'none';
+        }
+        
+        // Iniciar el juego
+        function startGame() {
+            // Obtener nombres de jugadores según la cantidad seleccionada
+            const playerNames = [];
+            const playerColors = ["#ff0033", "#3498db", "#2ecc71", "#f39c12"];
+            
+            for (let i = 1; i <= playerCount; i++) {
+                const playerName = document.getElementById(`player${i}`).value || `Jugador ${i}`;
+                playerNames.push(playerName);
+            }
+            
+            // Configurar jugadores
+            players = [];
+            for (let i = 0; i < playerCount; i++) {
+                players.push({
+                    id: i + 1,
+                    name: playerNames[i],
+                    xp: 0,
+                    color: playerColors[i]
+                });
+            }
+            
+            // Ocultar sección de configuración y mostrar sección de juego
+            document.getElementById('setupContainer').style.display = 'none';
+            document.getElementById('gameSection').style.display = 'block';
+            
+            // Iniciar juego
+            startGamePlay();
+        }
+        
+        // Comenzar juego
+        function startGamePlay() {
+            gameStarted = true;
+            usedChallenges = []; // Reiniciar preguntas usadas
+            
+            // Seleccionar jugador inicial aleatorio
+            currentPlayerIndex = Math.floor(Math.random() * players.length);
+            
+            // Actualizar interfaz
+            updateCurrentPlayerDisplay();
+            updatePlayersDisplay();
+            showRandomChallenge();
+            
+            // Configurar controles
+            document.getElementById('submitAnswer').style.display = 'block';
+        }
+        
+        // Actualizar visualización de jugadores
+        function updatePlayersDisplay() {
+            const playersList = document.getElementById('playersList');
+            playersList.innerHTML = '';
+            
+            players.forEach((player, index) => {
+                const progress = (player.xp / 1000) * 100;
+                
+                const playerDiv = document.createElement('div');
+                playerDiv.className = `player ${index === currentPlayerIndex && gameStarted ? 'active' : ''} player-${player.id}`;
+                playerDiv.innerHTML = `
+                    <div class="player-header">
+                        <div class="player-name">
+                            <i class="fas fa-user"></i> ${player.name}
+                        </div>
+                        <div class="player-xp">${player.xp} XP</div>
+                    </div>
+                    <div class="player-progress">
+                        <div class="progress-bar" style="width: ${progress}%"></div>
+                    </div>
+                `;
+                playersList.appendChild(playerDiv);
+            });
+        }
+        
+        // Actualizar display del jugador actual
+        function updateCurrentPlayerDisplay() {
+            if (!gameStarted) return;
+            
+            const currentPlayer = players[currentPlayerIndex];
+            document.getElementById('currentPlayerName').textContent = currentPlayer.name;
+            document.getElementById('currentPlayerTurn').textContent = "¡Es tu turno! Responde la pregunta o completa el reto.";
+            
+            // Resaltar el color del jugador actual
+            document.getElementById('currentPlayerName').style.color = currentPlayer.color;
+            document.getElementById('currentPlayerName').style.textShadow = `0 0 10px ${currentPlayer.color}80`;
+        }
+        
+        // Mostrar un desafío aleatorio (sin repetir)
+        function showRandomChallenge() {
+            if (!gameStarted) return;
+            
+            // Verificar si hay un ganador
+            checkWinner();
+            
+            // Si todas las preguntas han sido usadas, reiniciar
+            if (usedChallenges.length >= challenges.length) {
+                usedChallenges = [];
+            }
+            
+            // Seleccionar desafío aleatorio que no haya sido usado
+            let availableChallenges = challenges.filter((_, index) => !usedChallenges.includes(index));
+            
+            if (availableChallenges.length === 0) {
+                // Si no hay preguntas disponibles, reiniciar
+                usedChallenges = [];
+                availableChallenges = challenges;
+            }
+            
+            const randomIndex = Math.floor(Math.random() * availableChallenges.length);
+            currentChallenge = availableChallenges[randomIndex];
+            
+            // Guardar el índice del desafío usado
+            const challengeIndex = challenges.indexOf(currentChallenge);
+            usedChallenges.push(challengeIndex);
+            
+            // Mostrar según el tipo
+            if (currentChallenge.type === "question") {
+                showQuestion(currentChallenge);
+            } else {
+                showCommandChallenge(currentChallenge);
+            }
+        }
+        
+        // Mostrar pregunta
+        function showQuestion(questionData) {
+            document.getElementById('challengeTitle').textContent = "Pregunta de Ciberseguridad";
+            document.getElementById('challengeContent').innerHTML = `
+                <p>Responde correctamente para ganar ${questionData.points} XP</p>
+                <p><strong>${questionData.question}</strong></p>
+            `;
+            
+            let optionsHTML = '';
+            questionData.options.forEach(option => {
+                optionsHTML += `
+                    <label class="answer-option">
+                        <input type="radio" name="answer" value="${option.id}"> 
+                        ${option.id}) ${option.text}
+                    </label>
+                `;
+            });
+            
+            document.getElementById('questionContainer').innerHTML = optionsHTML;
+            document.getElementById('questionContainer').style.display = 'block';
+            
+            // Ocultar elementos de terminal
+            document.getElementById('terminalContainer').style.display = 'none';
+            document.getElementById('terminalInput').style.display = 'none';
+            
+            // Mostrar ayuda si está disponible
+            if (questionData.help) {
+                document.getElementById('helpPanel').innerHTML = `
+                    <div class="help-title">
+                        <i class="fas fa-info-circle"></i> Información de Ayuda
+                    </div>
+                    <div class="help-content">${questionData.help}</div>
+                `;
+                document.getElementById('helpPanel').style.display = 'block';
+            } else {
+                document.getElementById('helpPanel').style.display = 'none';
+            }
+            
+            // Cambiar texto del botón
+            document.getElementById('submitAnswer').innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Respuesta';
+        }
+        
+        // Mostrar desafío de comando
+        function showCommandChallenge(challengeData) {
+            document.getElementById('challengeTitle').textContent = challengeData.title;
+            document.getElementById('challengeContent').innerHTML = `
+                <p>Completa el desafío para ganar ${challengeData.points} XP</p>
+                <p>${challengeData.description}</p>
+            `;
+            
+            // Ocultar pregunta
+            document.getElementById('questionContainer').style.display = 'none';
+            
+            // Mostrar terminal
+            document.getElementById('terminalContainer').style.display = 'block';
+            document.getElementById('terminalInput').style.display = 'flex';
+            document.getElementById('terminalOutput').textContent = "> Esperando comando...";
+            document.getElementById('terminalCommand').value = "";
+            
+            // Mostrar ayuda si está disponible
+            if (challengeData.help) {
+                document.getElementById('helpPanel').innerHTML = `
+                    <div class="help-title">
+                        <i class="fas fa-info-circle"></i> Comandos de Referencia
+                    </div>
+                    <div class="help-content">${challengeData.help}</div>
+                `;
+                document.getElementById('helpPanel').style.display = 'block';
+            } else {
+                document.getElementById('helpPanel').style.display = 'none';
+            }
+            
+            // Cambiar texto del botón
+            document.getElementById('submitAnswer').innerHTML = '<i class="fas fa-terminal"></i> Verificar Comando';
+        }
+        
+        // Comprobar respuesta a la pregunta
+        function checkAnswer() {
+            if (currentChallenge.type === "question") {
+                const selected = document.querySelector('input[name="answer"]:checked');
+                if (!selected) {
+                    Swal.fire({
+                        title: 'Respuesta requerida',
+                        text: 'Por favor selecciona una respuesta antes de continuar.',
+                        icon: 'warning',
+                        confirmButtonColor: '#9461fb'
+                    });
+                    return;
+                }
+                
+                if (selected.value === currentChallenge.answer) {
+                    // Respuesta correcta
+                    players[currentPlayerIndex].xp += currentChallenge.points;
+                    
+                    Swal.fire({
+                        title: '¡Correcto!',
+                        html: `Has ganado ${currentChallenge.points} XP.<br><br>${currentChallenge.explanation}`,
+                        icon: 'success',
+                        confirmButtonColor: '#9461fb'
+                    }).then(() => {
+                        updatePlayersDisplay();
+                        checkWinner(); // Verificar si hay ganador
+                        showRandomChallenge();
+                    });
+                } else {
+                    // Respuesta incorrecta
+                    Swal.fire({
+                        title: 'Incorrecto',
+                        html: currentChallenge.explanation,
+                        icon: 'error',
+                        confirmButtonColor: '#9461fb'
+                    }).then(() => {
+                        nextPlayer();
+                    });
+                }
+            } else {
+                checkChallenge();
+            }
+        }
+        
+        // Comprobar desafío de comando
+        function checkChallenge() {
+            const commandInput = document.getElementById('terminalCommand');
+            const command = commandInput ? commandInput.value.trim() : '';
+            
+            if (command.toLowerCase() === currentChallenge.command.toLowerCase()) {
+                // Comando correcto
+                players[currentPlayerIndex].xp += currentChallenge.points;
+                
+                Swal.fire({
+                    title: '¡Desafío completado!',
+                    html: `Has ganado ${currentChallenge.points} XP.<br><br>${currentChallenge.explanation}`,
+                    icon: 'success',
+                    confirmButtonColor: '#9461fb'
+                }).then(() => {
+                    updatePlayersDisplay();
+                    checkWinner(); // Verificar si hay ganador
+                    showRandomChallenge();
+                });
+            } else {
+                // Comando incorrecto - Pasar al siguiente jugador
+                document.getElementById('terminalOutput').textContent = "> Comando incorrecto. Turno pasado al siguiente jugador.";
+                
+                Swal.fire({
+                    title: 'Comando incorrecto',
+                    html: `El turno pasa al siguiente jugador.<br><br>${currentChallenge.explanation}`,
+                    icon: 'error',
+                    confirmButtonColor: '#9461fb'
+                }).then(() => {
+                    nextPlayer();
+                });
+            }
+        }
+        
+        // Verificar si hay un ganador
+        function checkWinner() {
+            const winner = players.find(player => player.xp >= 1000);
+            
+            if (winner) {
+                Swal.fire({
+                    title: '¡Felicidades!',
+                    html: `<strong>${winner.name}</strong> ha ganado el juego con ${winner.xp} XP.<br><br>¿Quieres jugar de nuevo?`,
+                    icon: 'success',
+                    showCancelButton: true,
+                    confirmButtonText: '¡Sí, jugar de nuevo!',
+                    cancelButtonText: 'Salir',
+                    confirmButtonColor: '#9461fb',
+                    cancelButtonColor: '#ff0033'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Reiniciar juego
+                        resetGame();
+                    } else {
+                        // Volver a la configuración inicial
+                        document.getElementById('setupContainer').style.display = 'block';
+                        document.getElementById('gameSection').style.display = 'none';
+                        gameStarted = false;
+                    }
+                });
+            }
+        }
+        
+        // Reiniciar juego
+        function resetGame() {
+            // Reiniciar puntajes
+            players.forEach(player => {
+                player.xp = 0;
+            });
+            
+            // Reiniciar preguntas usadas
+            usedChallenges = [];
+            
+            // Seleccionar nuevo jugador inicial
+            currentPlayerIndex = Math.floor(Math.random() * players.length);
+            
+            // Actualizar interfaz
+            updatePlayersDisplay();
+            updateCurrentPlayerDisplay();
+            showRandomChallenge();
+        }
+        
+        // Pasar al siguiente jugador
+        function nextPlayer() {
+            // Avanzar al siguiente jugador
+            currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+            
+            // Actualizar display
+            updateCurrentPlayerDisplay();
+            updatePlayersDisplay();
+            
+            // Mostrar nuevo desafío
+            showRandomChallenge();
+        }
+        
+        // Llenar tabla de respuestas
+        function populateAnswersTable() {
+            const tbody = document.getElementById('answersTableBody');
+            tbody.innerHTML = '';
+            
+            challenges.forEach((challenge, index) => {
+                const row = document.createElement('tr');
+                
+                if (challenge.type === "question") {
+                    row.innerHTML = `
+                        <td>${challenge.question}</td>
+                        <td>${challenge.options.find(opt => opt.id === challenge.answer).text}</td>
+                    `;
+                } else {
+                    row.innerHTML = `
+                        <td>${challenge.title}: ${challenge.description}</td>
+                        <td>${challenge.command}</td>
+                    `;
+                }
+                
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Mostrar modal de respuestas
+        function showAnswersModal() {
+            document.getElementById('answersModal').style.display = 'flex';
+            document.getElementById('answersTable').style.display = 'none';
+            document.getElementById('passwordInput').value = '';
+        }
+        
+        // Ocultar respuestas
+        function hideAnswers() {
+            document.getElementById('answersModal').style.display = 'none';
+        }
+        
+        // Verificar contraseña
+        function checkPassword() {
+            const password = document.getElementById('passwordInput').value;
+            
+            if (password === PASSWORD) {
+                document.getElementById('answersTable').style.display = 'table';
+            } else {
+                Swal.fire({
+                    title: 'Contraseña incorrecta',
+                    text: 'La contraseña ingresada no es válida.',
+                    icon: 'error',
+                    confirmButtonColor: '#9461fb'
+                });
+            }
+        }
+        
+        // Salir del juego
+        function exitGame() {
+            Swal.fire({
+                title: '¿Salir del juego?',
+                text: '¿Estás seguro de que quieres salir? Se perderá el progreso actual.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, salir',
+                cancelButtonText: 'Cancelar',
+                confirmButtonColor: '#ff0033',
+                cancelButtonColor: '#9461fb'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = 'index.html';
+                }
+            });
+        }
+        
+        // Inicializar el juego cuando se carga la página
+        window.onload = function() {
+            initGame();
+        };
+    </script>
+</body>
+</html>

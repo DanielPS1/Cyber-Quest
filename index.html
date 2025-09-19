@@ -3,1438 +3,863 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberQuest - Juego de Preguntas y Retos</title>
+    <title>CyberFlux | Futuro Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
-        :root {
-            --neon-cyan: #0ff;
-            --neon-pink: #f0f;
-            --neon-green: #0f0;
-            --neon-purple: #9461fb;
-            --dark-bg: #0a0a12;
-            --darker-bg: #050508;
-            --card-bg: rgba(20, 20, 35, 0.8);
-            --header-bg: rgba(15, 15, 25, 0.95);
-            
-            --player-1: #ff0033;
-            --player-2: #3498db;
-            --player-3: #2ecc71;
-            --player-4: #f39c12;
-            
-            --glow-cyan: 0 0 10px rgba(0, 255, 255, 0.7), 0 0 20px rgba(0, 255, 255, 0.5);
-            --glow-pink: 0 0 10px rgba(255, 0, 255, 0.7), 0 0 20px rgba(255, 0, 255, 0.5);
-            --glow-green: 0 0 10px rgba(0, 255, 0, 0.7), 0 0 20px rgba(0, 255, 0, 0.5);
-            --glow-purple: 0 0 10px rgba(148, 97, 251, 0.7), 0 0 20px rgba(148, 97, 251, 0.5);
-        }
-        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
-        body {
-            font-family: 'Orbitron', 'Share Tech Mono', monospace;
-            background: var(--dark-bg);
-            color: #fff;
-            min-height: 100vh;
-            padding: 20px;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 20%),
-                radial-gradient(circle at 90% 70%, rgba(255, 0, 255, 0.1) 0%, transparent 20%),
-                linear-gradient(to bottom, var(--darker-bg), var(--dark-bg));
-            overflow-x: hidden;
-            position: relative;
-            display: flex;
-            flex-direction: column;
+
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-blue: #0044ff;
+            --neon-purple: #bd00ff;
+            --neon-pink: #ff00c8;
+            --dark-bg: #0a0a1a;
+            --darker-bg: #050510;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0c0;
+            --grid-color: rgba(0, 243, 255, 0.1);
+            --glow-intensity: 15px;
         }
-        
-        /* Efecto de escaneo cyberpunk */
-        body::after {
-            content: '';
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 70%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Efecto de partículas */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* Efecto de grid futurista */
+        .cyber-grid {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(transparent 50%, rgba(0, 255, 0, 0.03) 50%);
-            background-size: 100% 4px;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 1;
             pointer-events: none;
-            z-index: 100;
             opacity: 0.3;
         }
-        
-        /* Grid de circuitos */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(to right, rgba(0, 255, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
-            background-size: 20px 20px;
-            pointer-events: none;
-            z-index: 99;
-        }
-        
+
+        /* Contenedor principal */
         .container {
             max-width: 1200px;
             margin: 0 auto;
+            padding: 0 20px;
             position: relative;
-            z-index: 10;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
+            z-index: 2;
         }
-        
-        header {
-            text-align: center;
-            padding: 25px;
-            background: var(--header-bg);
-            border-radius: 10px;
-            margin-bottom: 20px;
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
-            border: 1px solid var(--neon-cyan);
+
+        /* Navegación Cyber */
+        .cyber-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--neon-cyan);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .logo span {
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--neon-cyan);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-cyan);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .cyber-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
             position: relative;
             overflow: hidden;
         }
-        
-        header::before {
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cyber-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: hue-rotate 5s linear infinite;
+        }
+
+        .cyber-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* Botones Cyber */
+        .cyber-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            text-decoration: none;
+            margin: 10px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.3), transparent);
+            transition: all 0.5s ease;
+        }
+
+        .cyber-btn:hover {
+            background: rgba(0, 243, 255, 0.1);
+            color: #fff;
+            box-shadow: 0 0 25px var(--neon-cyan);
+        }
+
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+
+        .cyber-btn.pink {
+            color: var(--neon-pink);
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 15px rgba(255, 0, 200, 0.3);
+        }
+
+        .cyber-btn.pink:hover {
+            background: rgba(255, 0, 200, 0.1);
+            box-shadow: 0 0 25px var(--neon-pink);
+        }
+
+        /* Separador de sección */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            margin: 80px 0;
+            position: relative;
+        }
+
+        .section-divider::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        /* Sección de Introducción */
+        .intro-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .intro-text h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--neon-cyan);
+        }
+
+        .intro-text p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .intro-image {
+            position: relative;
+            border: 2px solid var(--neon-cyan);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .intro-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 243, 255, 0.1), rgba(189, 0, 255, 0.1));
+            z-index: 1;
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .intro-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Tarjetas Cyber */
+        .cyber-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 80px 0;
+        }
+
+        .cyber-card {
+            background: rgba(10, 10, 35, 0.6);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 5px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 243, 255, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.2);
+            border-color: var(--neon-cyan);
+        }
+
+        .cyber-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--neon-cyan);
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--neon-cyan);
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Sección con efecto de circuito */
+        .circuit-section {
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .circuit-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 49%, var(--neon-cyan) 50%, transparent 51%),
+                linear-gradient(transparent 49%, var(--neon-cyan) 50%, transparent 51%);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .circuit-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        /* Footer Cyber */
+       .cyber-footer {
+    background: rgba(5, 5, 15, 0.9);
+    border-top: 1px solid var(--neon-cyan);
+    padding: 50px 0 20px;
+    margin-top: 100px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Nombre del juego encima de los links */
+.footer-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--neon-cyan);
+    margin-bottom: 25px;
+    text-shadow:
+        0 0 5px var(--neon-cyan),
+        0 0 10px var(--neon-cyan),
+        0 0 20px var(--neon-cyan),
+        0 0 40px var(--neon-cyan);
+    animation: neonGlow 1.5s ease-in-out infinite alternate;
+}
+
+/* Links del footer */
+.footer-links {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.footer-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: var(--neon-cyan);
+}
+
+/* Logo debajo de los links con efecto cyberpunk */
+.footer-logo {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.logo-footer {
+    width: 181px; /* Ajusta según tu logo */
+    height: auto;
+    display: inline-block;
+    filter: drop-shadow(0 0 5px var(--neon-cyan))
+            drop-shadow(0 0 10px var(--neon-cyan))
+            drop-shadow(0 0 15px var(--neon-cyan));
+    animation: neonLogo 1.5s ease-in-out infinite alternate;
+}
+
+/* Animación efecto neón para nombre y logo */
+@keyframes neonGlow {
+    from {
+        text-shadow:
+            0 0 5px var(--neon-cyan),
+            0 0 10px var(--neon-cyan),
+            0 0 20px var(--neon-cyan),
+            0 0 40px var(--neon-cyan);
+    }
+    to {
+        text-shadow:
+            0 0 10px var(--neon-cyan),
+            0 0 20px var(--neon-cyan),
+            0 0 30px var(--neon-cyan),
+            0 0 50px var(--neon-cyan);
+    }
+}
+
+@keyframes neonLogo {
+    from {
+        filter: drop-shadow(0 0 5px var(--neon-cyan))
+                drop-shadow(0 0 10px var(--neon-cyan))
+                drop-shadow(0 0 15px var(--neon-cyan));
+    }
+    to {
+        filter: drop-shadow(0 0 10px var(--neon-cyan))
+                drop-shadow(0 0 20px var(--neon-cyan))
+                drop-shadow(0 0 30px var(--neon-cyan));
+    }
+}
+
+.copyright {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 20px;
+}
+
+
+
+        /* Animaciones */
+        @keyframes hue-rotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-5px, 5px); }
+            40% { transform: translate(-5px, -5px); }
+            60% { transform: translate(5px, 5px); }
+            80% { transform: translate(5px, -5px); }
+            100% { transform: translate(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 5px var(--neon-cyan); }
+            50% { box-shadow: 0 0 20px var(--neon-cyan); }
+            100% { box-shadow: 0 0 5px var(--neon-cyan); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Utilidades */
+        .text-cyan { color: var(--neon-cyan); }
+        .text-blue { color: var(--neon-blue); }
+        .text-purple { color: var(--neon-purple); }
+        .text-pink { color: var(--neon-pink); }
+
+        .glow-cyan { text-shadow: 0 0 10px var(--neon-cyan); }
+        .glow-blue { text-shadow: 0 0 10px var(--neon-blue); }
+        .glow-purple { text-shadow: 0 0 10px var(--neon-purple); }
+        .glow-pink { text-shadow: 0 0 10px var(--neon-pink); }
+
+        .mt-20 { margin-top: 20px; }
+        .mt-40 { margin-top: 40px; }
+        .mb-20 { margin-bottom: 20px; }
+        .mb-40 { margin-bottom: 40px; }
+
+        /* Efectos especiales */
+        .cyber-glitch {
+            animation: glitch 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+        }
+
+        .cyber-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .cyber-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cyber-title {
+                font-size: 2.5rem;
+            }
+            
+            .cyber-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .cyber-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .intro-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        /* Efecto de escaneo */
+        .scan-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scan-effect::after {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 5px;
-            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green), var(--neon-pink), var(--neon-purple));
-        }
-        
-        h1 {
-            font-size: 3rem;
-            margin-bottom: 10px;
-            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green), var(--neon-pink), var(--neon-purple));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 2px 10px rgba(0, 255, 255, 0.5);
-            letter-spacing: 1px;
-        }
-        
-        .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            margin-bottom: 15px;
-            color: #ccc;
-        }
-        
-        .setup-container {
-            background: var(--card-bg);
-            border-radius: 10px;
-            padding: 25px;
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
-            border: 1px solid var(--neon-cyan);
-            margin-bottom: 20px;
-        }
-        
-        .setup-section {
-            margin-bottom: 25px;
-        }
-        
-        .setup-section h3 {
-            color: var(--neon-cyan);
-            text-shadow: var(--glow-cyan);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .player-count-options {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 15px;
-            flex-wrap: wrap;
-        }
-        
-        .player-count-option {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: 2px solid var(--neon-purple);
-            background: rgba(0, 0, 0, 0.3);
-            color: #ccc;
-        }
-        
-        .player-count-option:hover {
-            transform: scale(1.1);
-            background: rgba(148, 97, 251, 0.2);
-        }
-        
-        .player-count-option.selected {
-            background: rgba(148, 97, 251, 0.4);
-            border-color: var(--neon-cyan);
-            color: white;
-            box-shadow: var(--glow-purple);
-        }
-        
-        .player-inputs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-        
-        @media (max-width: 768px) {
-            .player-inputs {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .player-input {
-            margin-bottom: 15px;
-        }
-        
-        .player-input label {
-            display: block;
-            margin-bottom: 5px;
-            color: #ccc;
-            text-align: left;
-        }
-        
-        .player-input input {
-            width: 100%;
-            padding: 12px;
-            border-radius: 4px;
-            border: 1px solid var(--neon-purple);
-            background: rgba(0, 0, 0, 0.5);
-            color: white;
-            font-family: 'Orbitron', monospace;
-        }
-        
-        .player-input input:focus {
-            outline: none;
-            border-color: var(--neon-cyan);
-            box-shadow: var(--glow-cyan);
-        }
-        
-        .game-area {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-        
-        @media (max-width: 900px) {
-            .game-area {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .players-container {
-            background: var(--card-bg);
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 0 20px rgba(255, 0, 255, 0.1);
-            border: 1px solid var(--neon-pink);
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .section-title {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
-        }
-        
-        .section-title i {
-            color: var(--neon-cyan);
-            text-shadow: var(--glow-cyan);
-        }
-        
-        .section-title h2 {
-            color: var(--neon-cyan);
-            text-shadow: var(--glow-cyan);
-        }
-        
-        .player {
-            background: rgba(0, 0, 0, 0.5);
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 15px;
-            transition: all 0.3s;
-            border-left: 4px solid;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-        }
-        
-        .player.active {
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
-            transform: scale(1.02);
-            border-left: 4px solid var(--neon-cyan);
-        }
-        
-        .player-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            color: #fff;
-        }
-        
-        .player-name {
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .player-xp {
-            font-size: 0.9rem;
-            color: var(--neon-pink);
-            text-shadow: var(--glow-pink);
-        }
-        
-        .player-progress {
-            height: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 4px;
-            overflow: hidden;
-            margin: 8px 0;
-        }
-        
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
-            border-radius: 4px;
-            transition: width 0.5s;
-            box-shadow: var(--glow-cyan);
-        }
-        
-        .player-1 { border-color: var(--player-1); }
-        .player-2 { border-color: var(--player-2); }
-        .player-3 { border-color: var(--player-3); }
-        .player-4 { border-color: var(--player-4); }
-        
-        .game-container {
-            background: var(--card-bg);
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
-            border: 1px solid var(--neon-cyan);
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .current-player-display {
-            background: rgba(0, 0, 0, 0.5);
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 20px;
-            text-align: center;
-            border: 1px solid var(--neon-green);
-            box-shadow: var(--glow-green);
-        }
-        
-        .current-player-name {
-            font-size: 1.5rem;
-            color: var(--neon-green);
-            text-shadow: var(--glow-green);
-            margin-bottom: 5px;
-        }
-        
-        .current-player-turn {
-            font-size: 1rem;
-            color: #ccc;
-        }
-        
-        .challenge-container {
-            background: rgba(0, 0, 0, 0.5);
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-            border: 1px solid var(--neon-purple);
-            box-shadow: var(--glow-purple);
-            flex: 1;
-        }
-        
-        .challenge-title {
-            color: var(--neon-purple);
-            text-shadow: var(--glow-purple);
-            margin-bottom: 15px;
-            text-align: center;
-            font-size: 1.3rem;
-        }
-        
-        .challenge-content {
-            color: #ccc;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-        
-        .question-container {
-            margin: 20px 0;
-        }
-        
-        .answer-option {
-            display: block;
-            margin: 12px 0;
-            padding: 12px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.3s;
-            border-left: 3px solid transparent;
-            position: relative;
-        }
-        
-        .answer-option:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateX(5px);
-            border-left: 3px solid var(--neon-cyan);
-        }
-        
-        .answer-option input {
-            margin-right: 10px;
-        }
-        
-        .terminal {
-            background: #0a0e12;
-            color: var(--neon-green);
-            font-family: 'Courier New', monospace;
-            padding: 15px;
-            border-radius: 4px;
-            height: 150px;
-            overflow-y: auto;
-            margin: 15px 0;
-            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
-            border: 1px solid var(--neon-green);
-            text-shadow: var(--glow-green);
-        }
-        
-        .terminal-output {
-            white-space: pre-wrap;
-            line-height: 1.5;
-        }
-        
-        .terminal-input {
-            display: flex;
-            margin-top: 15px;
-            align-items: center;
-            background: rgba(0, 0, 0, 0.5);
-            padding: 10px;
-            border-radius: 4px;
-            border: 1px solid var(--neon-green);
-            display: none;
-        }
-        
-        .terminal-prompt {
-            color: var(--neon-green);
-            margin-right: 10px;
-            font-weight: bold;
-            text-shadow: var(--glow-green);
-        }
-        
-        .terminal-input input {
-            background: transparent;
-            border: none;
-            color: var(--neon-green);
-            font-family: 'Courier New', monospace;
-            width: 100%;
-            outline: none;
-            font-size: 1rem;
-            text-shadow: var(--glow-green);
-        }
-        
-        .game-controls {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        button {
-            background: linear-gradient(135deg, rgba(0, 255, 255, 0.3), rgba(255, 0, 255, 0.3));
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-            border: 1px solid var(--neon-cyan);
-            text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
-            position: relative;
-            overflow: hidden;
-            flex: 1;
-        }
-        
-        button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 255, 255, 0.5);
-        }
-        
-        button:active {
-            transform: translateY(1px);
-        }
-        
-        button::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transform: rotate(45deg);
-            animation: shine 3s infinite;
-        }
-        
-        .btn-secondary {
-            background: linear-gradient(135deg, rgba(99, 110, 114, 0.3), rgba(178, 190, 195, 0.3));
-            border: 1px solid #636e72;
-        }
-        
-        .btn-success {
-            background: linear-gradient(135deg, rgba(0, 255, 0, 0.3), rgba(0, 150, 0, 0.3));
-            border: 1px solid var(--neon-green);
-        }
-        
-        .btn-danger {
-            background: linear-gradient(135deg, rgba(255, 0, 0, 0.3), rgba(150, 0, 0, 0.3));
-            border: 1px solid #ff0033;
-        }
-        
-        /* Botón secreto de respuestas */
-        .secret-button {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s;
-            z-index: 100;
-            border: 1px solid var(--neon-cyan);
-            box-shadow: var(--glow-cyan);
-            color: var(--neon-cyan);
-        }
-        
-        .secret-button:hover {
-            transform: scale(1.1);
-            background: rgba(0, 255, 255, 0.2);
-        }
-        
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-            background: var(--header-bg);
-            border-radius: 5px;
-            border-top: 1px solid var(--neon-cyan);
-            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
-        }
-        
-        .footer-info {
-            color: #ccc;
-            font-size: 0.9rem;
-            text-align: center;
-        }
-        
-        .footer-creator {
-            color: var(--neon-pink);
-            text-shadow: var(--glow-pink);
-            font-weight: bold;
-        }
-        
-        .footer-rights {
-            margin-top: 5px;
-            font-size: 0.8rem;
-            opacity: 0.8;
-        }
-        
-        /* Modal de respuestas */
-        .answers-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(5, 5, 10, 0.95);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(5px);
-        }
-        
-        .answers-content {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 10px;
-            max-width: 800px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-            box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
-            border: 1px solid var(--neon-pink);
-            position: relative;
-        }
-        
-        .answers-content h2 {
-            color: var(--neon-pink);
-            text-shadow: var(--glow-pink);
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        
-        .password-input {
-            margin: 15px 0;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        
-        .password-input input {
-            padding: 12px;
-            border-radius: 4px;
-            border: 1px solid var(--neon-purple);
-            background: rgba(0, 0, 0, 0.5);
-            color: white;
-            font-family: 'Orbitron', monospace;
-        }
-        
-        .password-input input:focus {
-            outline: none;
-            border-color: var(--neon-cyan);
-            box-shadow: var(--glow-cyan);
-        }
-        
-        .answers-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            color: #ccc;
-            display: none;
-        }
-        
-        .answers-table th, .answers-table td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid rgba(255, 0, 255, 0.3);
-        }
-        
-        .answers-table th {
-            background: rgba(0, 0, 0, 0.3);
-            color: var(--neon-pink);
-            text-shadow: var(--glow-pink);
-        }
-        
-        .answers-table tr:hover {
-            background: rgba(255, 0, 255, 0.1);
-        }
-        
-        .close-answers {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            cursor: pointer;
-            font-size: 1.8rem;
-            color: var(--neon-pink);
-            transition: color 0.3s;
-            text-shadow: var(--glow-pink);
-        }
-        
-        .close-answers:hover {
-            color: var(--neon-cyan);
-            text-shadow: var(--glow-cyan);
-        }
-        
-        /* Animaciones */
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-        
-        .pulse {
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes shine {
-            0% { transform: translateX(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) rotate(45deg); }
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translate(-50%, -60%); }
-            to { opacity: 1; transform: translate(-50%, -50%); }
-        }
-        
-        /* Scrollbar personalizado */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        
-        ::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 4px;
-        }
-        
-        ::-webkit-scrollbar-thumb {
             background: var(--neon-cyan);
-            border-radius: 4px;
-            box-shadow: var(--glow-cyan);
+            box-shadow: 0 0 15px 5px var(--neon-cyan);
+            animation: scan 3s linear infinite;
+            opacity: 0.7;
         }
-        
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--neon-pink);
-            box-shadow: var(--glow-pink);
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
         }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Botón secreto para respuestas -->
-    <div class="secret-button" onclick="showAnswersModal()">
-        <i class="fas fa-key"></i>
-    </div>
+    <!-- Efecto de partículas -->
+    <div id="particles-js"></div>
     
-    <!-- Modal de respuestas -->
-    <div class="answers-modal" id="answersModal">
-        <div class="answers-content">
-            <span class="close-answers" onclick="hideAnswers()">&times;</span>
-            <h2><i class="fas fa-key"></i> Acceso a Respuestas</h2>
-            
-            <div class="password-input">
-                <p>Ingresa la contraseña para ver las respuestas:</p>
-                <input type="password" id="passwordInput" placeholder="Contraseña">
-                <button onclick="checkPassword()">Acceder</button>
+    <!-- Efecto de grid -->
+    <div class="cyber-grid"></div>
+    
+    <!-- Navegación -->
+    <nav class="cyber-nav">
+        <div class="container nav-container">
+            <div class="logo">Cyber<span>Quest</span></div>
+            <div class="nav-links">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#intro" class="nav-link">Introducción</a>
+                <a href="#features" class="nav-link">Acerca de</a>
+                <a href="#circuit" class="nav-link">Juego</a>
+                <a href="#contact" class="nav-link">Contacto</a>
             </div>
-            
-            <table class="answers-table" id="answersTable">
-                <thead>
-                    <tr>
-                        <th>Pregunta/Desafío</th>
-                        <th>Respuesta Correcta</th>
-                    </tr>
-                </thead>
-                <tbody id="answersTableBody">
-                    <!-- Las respuestas se llenarán con JavaScript -->
-                </tbody>
-            </table>
         </div>
-    </div>
+    </nav>
     
+    <!-- Hero Section -->
+    <section class="cyber-hero" id="inicio">
+        <div class="container hero-content">
+            <h1 class="cyber-title" id="glitch-title">Explora el <span class="text-pink">Mundo</span> de la Ciberseguridad</h1>
+            <p class="cyber-subtitle">Descubre y aprende acerca de Ciberseguridad</p>
+            <div class="hero-buttons">
+                <a href="#intro" class="cyber-btn" id="start-adventure">Comenzar Aventura</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Separador de sección -->
     <div class="container">
-        <header>
-            <h1><i class="fas fa-shield-alt"></i> CyberQuest</h1>
-            <p class="subtitle">Juego de Preguntas y Retos de Ciberseguridad</p>
-        </header>
-        
-        <!-- Sección de configuración -->
-        <div class="setup-container" id="setupContainer">
-            <div class="setup-section">
-                <h3><i class="fas fa-info-circle"></i> Reglas del Juego</h3>
-                <div class="challenge-content">
-                    <p><strong>CyberQuest</strong> es un juego de preguntas y retos de ciberseguridad donde pondrás a prueba tus conocimientos.</p>
-                    <ul>
-                        <li>Cada jugador responderá preguntas o completará retos por turnos</li>
-                        <li>Las preguntas valen <strong>50 XP</strong> y los retos <strong>100 XP</strong></li>
-                        <li>Si respondes correctamente, ganas los puntos y continúas con el siguiente desafío</li>
-                        <li>Si fallas, el turno pasa al siguiente jugador</li>
-                        <li>¡El primer jugador en alcanzar 1000 XP gana!</li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="setup-section">
-                <h3><i class="fas fa-users"></i> Selecciona el número de jugadores</h3>
-                <div class="player-count-options">
-                    <div class="player-count-option selected" onclick="selectPlayerCount(2)">2</div>
-                    <div class="player-count-option" onclick="selectPlayerCount(3)">3</div>
-                    <div class="player-count-option" onclick="selectPlayerCount(4)">4</div>
-                </div>
-            </div>
-            
-            <div class="setup-section">
-                <h3><i class="fas fa-user-plus"></i> Nombres de los Jugadores</h3>
-                <div class="player-inputs">
-                    <div class="player-input">
-                        <label for="player1">Jugador 1:</label>
-                        <input type="text" id="player1" placeholder="Nombre del jugador 1" value="Hacker Ético">
-                    </div>
-                    <div class="player-input">
-                        <label for="player2">Jugador 2:</label>
-                        <input type="text" id="player2" placeholder="Nombre del jugador 2" value="Analista de Seguridad">
-                    </div>
-                    <div class="player-input" id="player3Input" style="display: none;">
-                        <label for="player3">Jugador 3:</label>
-                        <input type="text" id="player3" placeholder="Nombre del jugador 3" value="Especialista Red Team">
-                    </div>
-                    <div class="player-input" id="player4Input" style="display: none;">
-                        <label for="player4">Jugador 4:</label>
-                        <input type="text" id="player4" placeholder="Nombre del jugador 4" value="Consultor Ciberseguridad">
-                    </div>
-                </div>
-            </div>
-            
-            <button onclick="startGame()">
-                <i class="fas fa-play"></i> Comenzar Juego
-            </button>
-        </div>
-        
-        <!-- Sección de juego (inicialmente oculta) -->
-        <div id="gameSection" style="display: none;">
-            <div class="game-area">
-                <div class="game-container">
-                    <div class="current-player-display">
-                        <div class="current-player-name" id="currentPlayerName">Esperando jugadores...</div>
-                        <div class="current-player-turn" id="currentPlayerTurn">Presiona "Comenzar Juego" para iniciar</div>
-                    </div>
-                    
-                    <div class="challenge-container">
-                        <div class="challenge-title" id="challengeTitle">Bienvenido a CyberQuest</div>
-                        <div class="challenge-content" id="challengeContent">
-                            <p>Este es un juego de preguntas y retos de ciberseguridad. Cada jugador responderá preguntas o completará retos para ganar puntos.</p>
-                            <p>¡Presiona "Comenzar Juego" para empezar!</p>
-                        </div>
-                        
-                        <div class="question-container" id="questionContainer" style="display: none;">
-                            <!-- Las preguntas se insertarán aquí dinámicamente -->
-                        </div>
-                        
-                        <div class="terminal" id="terminalContainer" style="display: none;">
-                            <div class="terminal-output" id="terminalOutput">> Esperando comando...</div>
-                        </div>
-                        
-                        <div class="terminal-input" id="terminalInput">
-                            <span class="terminal-prompt">></span>
-                            <input type="text" id="terminalCommand" placeholder="Escribe tu comando aquí...">
-                        </div>
-                    </div>
-                    
-                    <div class="game-controls">
-                        <button id="submitAnswer" style="display: none;">
-                            <i class="fas fa-paper-plane"></i> Enviar Respuesta
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="players-container">
-                    <div class="section-title">
-                        <i class="fas fa-users"></i>
-                        <h2>Jugadores</h2>
-                    </div>
-                    
-                    <div id="playersList">
-                        <!-- Información de jugadores se generará con JavaScript -->
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div class="section-divider"></div>
     </div>
     
-    <footer>
-        <div class="footer-info">
-            <p>Juego Educativo de Pentesting &copy; 2025</p>
-            <p class="footer-rights">Todos los derechos reservados</p>
-            <p class="footer-creator">Desarrollado por Daniel Pasquel</p>
+    <!-- Sección de Introducción -->
+    <section class="intro-section" id="intro">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h2>Bienvenido al mundo de <span class="text-cyan">la CiberSeguridad</span></h2>
+                    <p>En este juego educativo, te adentrarás en el mundo del pentesting de manera segura y práctica.
+                    Está diseñado para que tanto principiantes como profesionales puedan aprender y practicar habilidades 
+                    críticas de ciberseguridad, desde la planificación y el reconocimiento, hasta la explotación simulada 
+                    de vulnerabilidades y la generación de reportes y mitigaciones.</p>
+                    <p>A lo largo del juego, cada jugador enfrentará preguntas teóricas y ejercicios prácticos simulados (POC) 
+                    que reflejan escenarios reales de ciberseguridad. Cada acierto te permitirá avanzar y ganar puntos, mientras 
+                    que un error pasa el turno al otro jugador, fomentando la competencia y la colaboración al mismo tiempo.</p>
+                    <a href="#circuit" class="cyber-btn">Ir al juego</a>
+                </div>
+                <div class="intro-image">
+                    <img src="./img/CYBER1.jpg" alt="CyberQuest Introduction">
+                </div>
+            </div>
         </div>
-    </footer>
+    </section>
     
+    <!-- Separador de sección -->
+    <div class="container">
+        <div class="section-divider"></div>
+    </div>
+    
+    <!-- Sección de características -->
+    <section class="container" id="features">
+        <h2 class="section-title text-center">Acerca <span class="text-purple">Del juego</span></h2>
+        <p class="section-desc text-center">Mira los detalles del juego</p>
+        
+        <div class="cyber-cards">
+            <div class="cyber-card cyber-float">
+                <div class="card-icon"><i class="fas fa-desktop"></i></div>
+                <h3 class="card-title">Interfaz Atractiva</h3>
+                <p class="card-desc">Una interfaz visual inspirada en el cyberpunk, con colores neón, fondos oscuros y elementos futuristas.</p>
+            </div>
+            
+            <div class="cyber-card cyber-float" style="animation-delay: 0.5s;">
+                <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                <h3 class="card-title">Aprendizaje Rápido</h3>
+                <p class="card-desc">Este juego permite que los jugadores adquieran conocimientos de ciberseguridad de manera rápida y práctica, combinando preguntas teóricas con retos de comandos simulados.</p>
+            </div>
+            
+            <div class="cyber-card cyber-float" style="animation-delay: 1s;">
+                <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                <h3 class="card-title">Práctica Segura</h3>
+                <p class="card-desc">Todos los retos y POC del juego se realizan en entornos simulados, permitiendo experimentar vulnerabilidades, comandos y ataques sin afectar sistemas reales.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Separador de sección -->
+    <div class="container">
+        <div class="section-divider"></div>
+    </div>
+    
+    <!-- Sección de circuito -->
+    <section class="circuit-section scan-effect" id="circuit">
+        <div class="container circuit-content">
+            <h2 class="section-title">Práctica con <span class="text-purple">El Juego</span></h2>
+            <p class="section-desc">Dale click al boton de comenzar juego, y aprende más acerca de ciberseguridad</p>
+            <a href="./juego.html" class="cyber-btn cyber-pulse">Comenzar Juego</a>
+        </div>
+    </section>
+    
+    <!-- Separador de sección -->
+    <div class="container">
+        <div class="section-divider"></div>
+    </div>
+    
+    <!-- Footer -->
+<footer class="cyber-footer" id="contact">
+    <div class="container footer-content">
+
+        <!-- Nombre del juego encima de los links -->
+        <div class="footer-title">CyberQuest</div>
+
+        <!-- Links del footer -->
+        <div class="footer-links">
+            <a href="#" class="footer-link">Inicio</a>
+            <a href="#intro" class="footer-link">Introducción</a>
+            <a href="#features" class="footer-link">Características</a>
+            <a href="#circuit" class="footer-link">Tecnología</a>
+            <a href="#contact" class="footer-link">Contacto</a>
+        </div>
+
+        <!-- Logo debajo de los links -->
+        <div class="footer-logo">
+            <img src="./img/Logo Desarrollo blanco.png" alt="Logo CyberQuest" class="logo-footer">
+        </div>
+
+        <p class="copyright">
+            © 2025 CyberQuest. Todos los derechos reservados. Diseñado por D-Pasquel.
+        </p>
+    </div>
+</footer>
+
+
+
+    <!-- Script de partículas -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- Script personalizado -->
     <script>
-        // Datos del juego
-        let players = [];
-        let currentPlayerIndex = 0;
-        let currentChallenge = null;
-        let gameStarted = false;
-        let playerCount = 2;
-        let usedChallenges = [];
-        const PASSWORD = "cyber2024"; // Contraseña para ver respuestas
-        
-        // Base de conocimiento con preguntas y retos (ampliada)
-        const challenges = [
-            {
-                type: "question",
-                question: "¿Qué documento es absolutamente esencial antes de comenzar cualquier prueba de penetración?",
-                options: [
-                    { id: "a", text: "Un análisis de vulnerabilidades preliminar" },
-                    { id: "b", text: "Una autorización por escrito del propietario del sistema" },
-                    { id: "c", text: "Un informe de impacto al negocio" }
-                ],
-                answer: "b",
-                explanation: "La autorización por escrito es el elemento más crítico antes de comenzar un pentest. Realizar pruebas sin autorización es ilegal, independientemente de las intenciones.",
-                points: 50
-            },
-            {
-                type: "question",
-                question: "¿Cuál de estos tipos de escaneo es más sigiloso pero puede ser detectado por sistemas IDS/IPS avanzados?",
-                options: [
-                    { id: "a", text: "Escaneo TCP Connect" },
-                    { id: "b", text: "Escaneo SYN (Stealth)" },
-                    { id: "c", text: "Escaneo FIN" }
-                ],
-                answer: "c",
-                explanation: "El escaneo FIN envía paquetes con el flag FIN activado, lo que puede evadir algunos sistemas de detección pero no todos los IDS/IPS modernos.",
-                points: 50
-            },
-            {
-                type: "question",
-                question: "¿Cuál es la principal diferencia entre un test de vulnerabilidad y un pentest?",
-                options: [
-                    { id: "a", text: "El pentest incluye explotación de vulnerabilidades" },
-                    { id: "b", text: "El test de vulnerabilidad es más rápido" },
-                    { id: "c", text: "No hay diferencia, son lo mismo" }
-                ],
-                answer: "a",
-                explanation: "Un test de vulnerabilidad identifica vulnerabilidades, mientras que un pentest intenta explotarlas para determinar su impacto real.",
-                points: 50
-            },
-            {
-                type: "question",
-                question: "¿Qué tipo de cifrado utiliza un par de claves (pública y privada)?",
-                options: [
-                    { id: "a", text: "Cifrado simétrico" },
-                    { id: "b", text: "Cifrado asimétrico" },
-                    { id: "c", text: "Cifrado de hash" }
-                ],
-                answer: "b",
-                explanation: "El cifrado asimétrico utiliza un par de claves: una pública para cifrar y una privada para descifrar, proporcionando mayor seguridad en comunicaciones.",
-                points: 50
-            },
-            {
-                type: "challenge",
-                title: "Desafío de Escaneo de Red",
-                description: "Escribe el comando de Nmap para realizar un escaneo de descubrimiento de hosts (ping sweep) en la red 192.168.1.0/24",
-                command: "nmap -sn 192.168.1.0/24",
-                explanation: "El comando nmap -sn realiza un escaneo de descubrimiento de hosts sin escanear puertos, ideal para identificar sistemas activos en una red.",
-                points: 100
-            },
-            {
-                type: "challenge",
-                title: "Desafío de OSINT",
-                description: "Escribe el comando para consultar información WHOIS del dominio 'example.com'",
-                command: "whois example.com",
-                explanation: "El comando whois es fundamental en OSINT para obtener información de registro de dominios, incluyendo datos de contacto y fechas de registro.",
-                points: 100
-            },
-            {
-                type: "challenge",
-                title: "Desafío de Fuerza Bruta",
-                description: "Escribe el comando de Hydra para realizar un ataque de diccionario contra el servicio SSH en el host 192.168.1.10 con el usuario 'admin' y lista de contraseñas 'passwords.txt'",
-                command: "hydra -l admin -P passwords.txt ssh://192.168.1.10",
-                explanation: "Hydra es una herramienta popular para realizar ataques de fuerza bruta contra diversos servicios y protocolos.",
-                points: 100
-            },
-            {
-                type: "question",
-                question: "¿Qué técnica de ingeniería social implica hacerse pasar por alguien con autoridad?",
-                options: [
-                    { id: "a", text: "Phishing" },
-                    { id: "b", text: "Pretexting" },
-                    { id: "c", text: "Baiting" }
-                ],
-                answer: "b",
-                explanation: "El pretexting implica crear un escenario fabricado (pretexto) donde el atacante se hace pasar por alguien con autoridad para obtener información.",
-                points: 50
-            },
-            {
-                type: "question",
-                question: "¿Qué vulnerabilidad web permite ejecutar scripts maliciosos en el navegador de la víctima?",
-                options: [
-                    { id: "a", text: "SQL Injection" },
-                    { id: "b", text: "Cross-Site Scripting (XSS)" },
-                    { id: "c", text: "Cross-Site Request Forgery (CSRF)" }
-                ],
-                answer: "b",
-                explanation: "XSS permite inyectar scripts maliciosos que se ejecutan en el navegador de la víctima, pudiendo robar cookies o secuestrar sesiones.",
-                points: 50
-            },
-            {
-                type: "question",
-                question: "¿Qué protocolo es vulnerable a ataques de 'man-in-the-middle' si no se implementa correctamente?",
-                options: [
-                    { id: "a", text: "HTTPS" },
-                    { id: "b", text: "SSH" },
-                    { id: "c", text: "DNS" }
-                ],
-                answer: "c",
-                explanation: "DNS es vulnerable a ataques de envenenamiento de cache que pueden redirigir tráfico a servidores maliciosos, actuando como man-in-the-middle.",
-                points: 50
-            },
-            {
-                type: "question",
-                question: "¿Qué técnica es más efectiva contra ataques de fuerza bruta?",
-                options: [
-                    { id: "a", text: "Contraseñas complejas" },
-                    { id: "b", text: "Autenticación de dos factores (2FA)" },
-                    { id: "c", text: "Preguntas de seguridad" }
-                ],
-                answer: "b",
-                explanation: "La autenticación de dos factores añade una capa adicional de seguridad que hace inútil el descubrimiento de la contraseña por sí sola.",
-                points: 50
-            },
-            {
-                type: "question",
-                question: "¿Qué protocolo de seguridad Wi-Fi es considerado más seguro actualmente?",
-                options: [
-                    { id: "a", text: "WEP" },
-                    { id: "b", text: "WPA2" },
-                    { id: "c", text: "WPA3" }
-                ],
-                answer: "c",
-                explanation: "WPA3 es el protocolo más seguro actualmente, introduciendo mejoras significativas sobre WPA2 como protección contra ataques de diccionario.",
-                points: 50
-            },
-            {
-                type: "question",
-                question: "¿Cuál es el primer paso en la respuesta a incidentes de seguridad?",
-                options: [
-                    { id: "a", text: "Contención" },
-                    { id: "b", text: "Preparación" },
-                    { id: "c", text: "Detección y análisis" }
-                ],
-                answer: "b",
-                explanation: "La preparación es el primer paso crítico, que incluye tener políticas, herramientas y equipos listos antes de que ocurra un incidente.",
-                points: 50
-            },
-            {
-                type: "challenge",
-                title: "Desafío de Análisis de Tráfico",
-                description: "Escribe el comando de tcpdump para capturar 50 paquetes en la interfaz eth0 y guardarlos en un archivo llamado captura.pcap",
-                command: "tcpdump -i eth0 -c 50 -w captura.pcap",
-                explanation: "El comando tcpdump es una herramienta de línea de comandos para analizar tráfico de red en sistemas Unix/Linux.",
-                points: 100
-            },
-            {
-                type: "challenge",
-                title: "Desafío de Análisis de Malware",
-                description: "Escribe el comando de strings para extraer cadenas de texto de un archivo ejecutable sospechoso llamado malware.bin",
-                command: "strings malware.bin",
-                explanation: "El comando strings extrae cadenas de texto legibles de archivos binarios, útil para análisis inicial de malware.",
-                points: 100
-            }
-        ];
-        
-        // Inicialización del juego
-        function initGame() {
-            // Configurar event listeners
-            document.getElementById('submitAnswer').addEventListener('click', checkAnswer);
-            
-            // Configurar entrada de terminal
-            const terminalInput = document.getElementById('terminalCommand');
-            if (terminalInput) {
-                terminalInput.addEventListener('keypress', function(e) {
-                    if (e.key === 'Enter') {
-                        checkChallenge();
+        // Inicializar partículas
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: "#00f3ff" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.5, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#00f3ff",
+                        opacity: 0.4,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: "none",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false
                     }
-                });
-            }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "repulse" },
+                        onclick: { enable: true, mode: "push" },
+                        resize: true
+                    }
+                },
+                retina_detect: true
+            });
             
-            updatePlayersDisplay();
-            populateAnswersTable();
-            
-            // Ocultar terminal input inicialmente
-            document.getElementById('terminalInput').style.display = 'none';
-        }
-        
-        // Seleccionar número de jugadores
-        function selectPlayerCount(count) {
-            playerCount = count;
-            
-            // Actualizar selección visual
-            document.querySelectorAll('.player-count-option').forEach((option, index) => {
-                if (index === count - 2) {
-                    option.classList.add('selected');
-                } else {
-                    option.classList.remove('selected');
+            // Efecto de glitch en el título
+            const glitchTitle = document.getElementById('glitch-title');
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    glitchTitle.classList.add('cyber-glitch');
+                    setTimeout(() => {
+                        glitchTitle.classList.remove('cyber-glitch');
+                    }, 300);
                 }
-            });
+            }, 3000);
             
-            // Mostrar/ocultar campos de jugadores
-            document.getElementById('player3Input').style.display = count >= 3 ? 'block' : 'none';
-            document.getElementById('player4Input').style.display = count >= 4 ? 'block' : 'none';
-        }
-        
-        // Iniciar el juego
-        function startGame() {
-            // Obtener nombres de jugadores según la cantidad seleccionada
-            const playerNames = [];
-            const playerColors = ["#ff0033", "#3498db", "#2ecc71", "#f39c12"];
+            // Efecto de escritura en el subtítulo
+            const subtitle = document.querySelector('.cyber-subtitle');
+            const originalText = subtitle.textContent;
+            subtitle.textContent = '';
+            let i = 0;
             
-            for (let i = 1; i <= playerCount; i++) {
-                const playerName = document.getElementById(`player${i}`).value || `Jugador ${i}`;
-                playerNames.push(playerName);
-            }
-            
-            // Configurar jugadores
-            players = [];
-            for (let i = 0; i < playerCount; i++) {
-                players.push({
-                    id: i + 1,
-                    name: playerNames[i],
-                    xp: 0,
-                    color: playerColors[i]
-                });
-            }
-            
-            // Ocultar sección de configuración y mostrar sección de juego
-            document.getElementById('setupContainer').style.display = 'none';
-            document.getElementById('gameSection').style.display = 'block';
-            
-            // Iniciar juego
-            startGamePlay();
-        }
-        
-        // Comenzar juego
-        function startGamePlay() {
-            gameStarted = true;
-            usedChallenges = []; // Reiniciar preguntas usadas
-            
-            // Seleccionar jugador inicial aleatorio
-            currentPlayerIndex = Math.floor(Math.random() * players.length);
-            
-            // Actualizar interfaz
-            updateCurrentPlayerDisplay();
-            updatePlayersDisplay();
-            showRandomChallenge();
-            
-            // Configurar controles
-            document.getElementById('submitAnswer').style.display = 'block';
-        }
-        
-        // Actualizar visualización de jugadores
-        function updatePlayersDisplay() {
-            const playersList = document.getElementById('playersList');
-            playersList.innerHTML = '';
-            
-            players.forEach((player, index) => {
-                const progress = (player.xp / 1000) * 100;
-                
-                const playerDiv = document.createElement('div');
-                playerDiv.className = `player ${index === currentPlayerIndex && gameStarted ? 'active' : ''} player-${player.id}`;
-                playerDiv.innerHTML = `
-                    <div class="player-header">
-                        <div class="player-name">
-                            <i class="fas fa-user"></i> ${player.name}
-                        </div>
-                        <div class="player-xp">${player.xp} XP</div>
-                    </div>
-                    <div class="player-progress">
-                        <div class="progress-bar" style="width: ${progress}%"></div>
-                    </div>
-                `;
-                playersList.appendChild(playerDiv);
-            });
-        }
-        
-        // Actualizar display del jugador actual
-        function updateCurrentPlayerDisplay() {
-            if (!gameStarted) return;
-            
-            const currentPlayer = players[currentPlayerIndex];
-            document.getElementById('currentPlayerName').textContent = currentPlayer.name;
-            document.getElementById('currentPlayerTurn').textContent = "¡Es tu turno! Responde la pregunta o completa el reto.";
-            
-            // Resaltar el color del jugador actual
-            document.getElementById('currentPlayerName').style.color = currentPlayer.color;
-            document.getElementById('currentPlayerName').style.textShadow = `0 0 10px ${currentPlayer.color}80`;
-        }
-        
-        // Mostrar un desafío aleatorio (sin repetir)
-        function showRandomChallenge() {
-            if (!gameStarted) return;
-            
-            // Verificar si hay un ganador
-            checkWinner();
-            
-            // Si todas las preguntas han sido usadas, reiniciar
-            if (usedChallenges.length >= challenges.length) {
-                usedChallenges = [];
-            }
-            
-            // Seleccionar desafío aleatorio que no haya sido usado
-            let availableChallenges = challenges.filter((_, index) => !usedChallenges.includes(index));
-            
-            if (availableChallenges.length === 0) {
-                // Si no hay preguntas disponibles, reiniciar
-                usedChallenges = [];
-                availableChallenges = challenges;
-            }
-            
-            const randomIndex = Math.floor(Math.random() * availableChallenges.length);
-            currentChallenge = availableChallenges[randomIndex];
-            
-            // Guardar el índice del desafío usado
-            const challengeIndex = challenges.indexOf(currentChallenge);
-            usedChallenges.push(challengeIndex);
-            
-            // Mostrar según el tipo
-            if (currentChallenge.type === "question") {
-                showQuestion(currentChallenge);
-            } else {
-                showCommandChallenge(currentChallenge);
-            }
-        }
-        
-        // Mostrar pregunta
-        function showQuestion(questionData) {
-            document.getElementById('challengeTitle').textContent = "Pregunta de Ciberseguridad";
-            document.getElementById('challengeContent').innerHTML = `
-                <p>Responde correctamente para ganar ${questionData.points} XP</p>
-                <p><strong>${questionData.question}</strong></p>
-            `;
-            
-            let optionsHTML = '';
-            questionData.options.forEach(option => {
-                optionsHTML += `
-                    <label class="answer-option">
-                        <input type="radio" name="answer" value="${option.id}"> 
-                        ${option.id}) ${option.text}
-                    </label>
-                `;
-            });
-            
-            document.getElementById('questionContainer').innerHTML = optionsHTML;
-            document.getElementById('questionContainer').style.display = 'block';
-            
-            // Ocultar elementos de terminal
-            document.getElementById('terminalContainer').style.display = 'none';
-            document.getElementById('terminalInput').style.display = 'none';
-        }
-        
-        // Mostrar desafío de comando
-        function showCommandChallenge(challengeData) {
-            document.getElementById('challengeTitle').textContent = challengeData.title;
-            document.getElementById('challengeContent').innerHTML = `
-                <p>Completa el desafío para ganar ${challengeData.points} XP</p>
-                <p>${challengeData.description}</p>
-            `;
-            
-            // Ocultar pregunta
-            document.getElementById('questionContainer').style.display = 'none';
-            
-            // Mostrar terminal
-            document.getElementById('terminalContainer').style.display = 'block';
-            document.getElementById('terminalInput').style.display = 'flex';
-            document.getElementById('terminalOutput').textContent = "> Esperando comando...";
-            document.getElementById('terminalCommand').value = "";
-        }
-        
-        // Comprobar respuesta a la pregunta
-        function checkAnswer() {
-            if (currentChallenge.type === "question") {
-                const selected = document.querySelector('input[name="answer"]:checked');
-                if (!selected) {
-                    Swal.fire({
-                        title: 'Respuesta requerida',
-                        text: 'Por favor selecciona una respuesta antes de continuar.',
-                        icon: 'warning',
-                        confirmButtonColor: '#9461fb'
-                    });
-                    return;
+            function typeWriter() {
+                if (i < originalText.length) {
+                    subtitle.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 50);
                 }
-                
-                if (selected.value === currentChallenge.answer) {
-                    // Respuesta correcta
-                    players[currentPlayerIndex].xp += currentChallenge.points;
+            }
+            
+            setTimeout(typeWriter, 1000);
+            
+            // Efecto de aparición para las tarjetas
+            const cards = document.querySelectorAll('.cyber-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 500 + (index * 200));
+            });
+            
+            // Navegación suave
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
                     
-                    Swal.fire({
-                        title: '¡Correcto!',
-                        html: `Has ganado ${currentChallenge.points} XP.<br><br>${currentChallenge.explanation}`,
-                        icon: 'success',
-                        confirmButtonColor: '#9461fb'
-                    }).then(() => {
-                        updatePlayersDisplay();
-                        checkWinner(); // Verificar si hay ganador
-                        showRandomChallenge();
-                    });
-                } else {
-                    // Respuesta incorrecta
-                    Swal.fire({
-                        title: 'Incorrecto',
-                        html: currentChallenge.explanation,
-                        icon: 'error',
-                        confirmButtonColor: '#9461fb'
-                    }).then(() => {
-                        nextPlayer();
-                    });
-                }
-            } else {
-                checkChallenge();
-            }
-        }
-        
-        // Comprobar desafío de comando
-        function checkChallenge() {
-            const commandInput = document.getElementById('terminalCommand');
-            const command = commandInput ? commandInput.value.trim() : '';
-            
-            if (command.toLowerCase() === currentChallenge.command.toLowerCase()) {
-                // Comando correcto
-                players[currentPlayerIndex].xp += currentChallenge.points;
-                
-                Swal.fire({
-                    title: '¡Desafío completado!',
-                    html: `Has ganado ${currentChallenge.points} XP.<br><br>${currentChallenge.explanation}`,
-                    icon: 'success',
-                    confirmButtonColor: '#9461fb'
-                }).then(() => {
-                    updatePlayersDisplay();
-                    checkWinner(); // Verificar si hay ganador
-                    showRandomChallenge();
-                });
-            } else {
-                // Comando incorrecto
-                document.getElementById('terminalOutput').textContent = "> Comando incorrecto. Intenta nuevamente.";
-                
-                Swal.fire({
-                    title: 'Comando incorrecto',
-                    text: 'Intenta nuevamente o consulta la documentación si es necesario.',
-                    icon: 'error',
-                    confirmButtonColor: '#9461fb'
-                });
-            }
-        }
-        
-        // Verificar si hay un ganador
-        function checkWinner() {
-            const winner = players.find(player => player.xp >= 1000);
-            
-            if (winner) {
-                Swal.fire({
-                    title: '¡Felicidades!',
-                    html: `<strong>${winner.name}</strong> ha ganado el juego con ${winner.xp} XP.<br><br>¿Quieres jugar de nuevo?`,
-                    icon: 'success',
-                    showCancelButton: true,
-                    confirmButtonText: '¡Sí, jugar de nuevo!',
-                    cancelButtonText: 'Salir',
-                    confirmButtonColor: '#9461fb',
-                    cancelButtonColor: '#ff0033'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        // Reiniciar juego
-                        resetGame();
-                    } else {
-                        // Volver a la configuración inicial
-                        document.getElementById('setupContainer').style.display = 'block';
-                        document.getElementById('gameSection').style.display = 'none';
-                        gameStarted = false;
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
                     }
                 });
-            }
-        }
-        
-        // Reiniciar juego
-        function resetGame() {
-            // Reiniciar puntajes
-            players.forEach(player => {
-                player.xp = 0;
             });
             
-            // Reiniciar preguntas usadas
-            usedChallenges = [];
-            
-            // Seleccionar nuevo jugador inicial
-            currentPlayerIndex = Math.floor(Math.random() * players.length);
-            
-            // Actualizar interfaz
-            updatePlayersDisplay();
-            updateCurrentPlayerDisplay();
-            showRandomChallenge();
-        }
-        
-        // Pasar al siguiente jugador
-        function nextPlayer() {
-            // Avanzar al siguiente jugador
-            currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
-            
-            // Actualizar display
-            updateCurrentPlayerDisplay();
-            updatePlayersDisplay();
-            
-            // Mostrar nuevo desafío
-            showRandomChallenge();
-        }
-        
-        // Llenar tabla de respuestas
-        function populateAnswersTable() {
-            const tbody = document.getElementById('answersTableBody');
-            tbody.innerHTML = '';
-            
-            challenges.forEach((challenge, index) => {
-                const row = document.createElement('tr');
-                
-                if (challenge.type === "question") {
-                    row.innerHTML = `
-                        <td>${challenge.question}</td>
-                        <td>${challenge.options.find(opt => opt.id === challenge.answer).text}</td>
-                    `;
-                } else {
-                    row.innerHTML = `
-                        <td>${challenge.title}: ${challenge.description}</td>
-                        <td>${challenge.command}</td>
-                    `;
+            // Botón "Comenzar Aventura"
+            document.getElementById('start-adventure').addEventListener('click', function(e) {
+                e.preventDefault();
+                const featuresSection = document.getElementById('features');
+                if (featuresSection) {
+                    window.scrollTo({
+                        top: featuresSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
                 }
-                
-                tbody.appendChild(row);
             });
-        }
-        
-        // Mostrar modal de respuestas
-        function showAnswersModal() {
-            document.getElementById('answersModal').style.display = 'flex';
-            document.getElementById('answersTable').style.display = 'none';
-            document.getElementById('passwordInput').value = '';
-        }
-        
-        // Ocultar respuestas
-        function hideAnswers() {
-            document.getElementById('answersModal').style.display = 'none';
-        }
-        
-        // Verificar contraseña
-        function checkPassword() {
-            const password = document.getElementById('passwordInput').value;
-            
-            if (password === PASSWORD) {
-                document.getElementById('answersTable').style.display = 'table';
-            } else {
-                Swal.fire({
-                    title: 'Contraseña incorrecta',
-                    text: 'La contraseña ingresada no es válida.',
-                    icon: 'error',
-                    confirmButtonColor: '#9461fb'
-                });
-            }
-        }
-        
-        // Inicializar el juego cuando se carga la página
-        window.onload = function() {
-            initGame();
-        };
+        });
     </script>
 </body>
 </html>
